@@ -39,7 +39,7 @@ def add_players(name, rating):
   if clean_name in players:
     print(f"\nERROR: Player {clean_name} already exists.")
     return
-  elif rating < 450:
+  elif rating <= 450:
     print("\nERROR: Player Rating must be greater 450")
     return
   
@@ -67,11 +67,14 @@ def edit_players(name, new_name, new_rating):
         return False
 
     if new_rating is not None:
+        if not isinstance(new_rating,int) or isinstance(new_rating, bool) or new_rating <= 450:
+            print("\nERROR: Rating must be of integer greater than 450")
+            return False
         players[name] = new_rating
 
     if new_name is not None:
         new_name = new_name.strip()
-        if not new_name or new_name in players:
+        if not new_name or (new_name in players and new_name != name):
             print("\nERROR: Invalid of Duplicate New Name")
             return
         # assigns rating of the old name to new name
@@ -135,6 +138,9 @@ def game_result(challenger, defender, result):
 
     elif result in ["draw", "d"]:
         return "draw"
+    else:
+        print("\nERROR: Invalid Game Result")
+        return None
 
 
 # Challenge Function
@@ -292,12 +298,12 @@ while True:
 
         elif opt == "rating":
             new_rating = int(input("Enter the new rating of the player (> 450): "))
-            if new_rating < 450:
+            if new_rating <= 450:
                 print("ERROR: Rating must be greater than 450.")
 
             else:
                 edit_players(name, new_name=None, new_rating=new_rating)
-                print("\nNOTE: Player name edited successfully.")
+                print("\nNOTE: Player rating edited successfully.")
 
         elif opt == "both":
             new_name = input("Enter the new name of the player: ").strip().title()
@@ -305,7 +311,7 @@ while True:
                 print(f"ERROR: Player with name {new_name} already exits")
                 continue
             new_rating = int(input("Enter the new rating of the player (> 450): "))
-            if new_rating < 450:
+            if new_rating <= 450:
                 print("ERROR: Rating must be greater than 450.")
 
             edit_players(name, new_name=new_name, new_rating=new_rating)
