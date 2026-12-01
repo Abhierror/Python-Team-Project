@@ -29,6 +29,58 @@ players = {
 # Game History
 game_logs = []
 
+# Add players 
+def add_players(name, rating):
+  clean_name = name.strip()
+  if not clean_name:
+    print("\nERROR: Player name cannot be empty")
+    return
+
+  if clean_name in players:
+    print(f"\nERROR: Player {clean_name} already exists.")
+    return
+  elif rating <= 250:
+    print("\nERROR: Player Rating must be greater 250")
+    return
+  
+  players[clean_name] = rating
+  print(f"\nNOTE: Player {clean_name} added successfully.")
+    
+
+# Remove Players
+def remove_players(name):
+    clean_name = name.strip()
+    removed_rating = players.pop(clean_name, None)
+
+    if removed_rating is None:
+        print(f"\nERROR: Player {clean_name} does not exists")
+        return False
+
+    print(f"\nNOTE: Player {clean_name} removed successfully.")
+    return True
+
+# Edit Player Details
+def edit_players(name, new_name, new_rating):
+    name = name.strip()
+    if name not in players:
+        print(f"\nERROR: Player {name} does not exists.")
+        return False
+
+    if new_rating is not None:
+        if not isinstance(new_rating,int) or isinstance(new_rating, bool) or new_rating <= 250:
+            print("\nERROR: Rating must be of integer greater than 250")
+            return False
+        players[name] = new_rating
+
+    if new_name is not None:
+        new_name = new_name.strip()
+        if not new_name or (new_name in players and new_name != name):
+            print("\nERROR: Invalid of Duplicate New Name")
+            return
+        # assigns rating of the old name to new name
+        players[new_name] = players.pop(name)
+    return True
+  
 # Rating Decorator
 def rating(func):
     @wraps(func)
@@ -86,6 +138,9 @@ def game_result(challenger, defender, result):
 
     elif result in ["draw", "d"]:
         return "draw"
+    else:
+        print("\nERROR: Invalid Game Result")
+        return None
 
 
 # Challenge Function
@@ -103,12 +158,12 @@ def challenge():
 
         # Check player availability
         if challenger not in players or defender not in players:
-            print("\nERROR: Player does not exist. Please try again.")
+            print("\n\nERROR: Player does not exist. Please try again.")
             continue
 
         # Prevent self-challenge
         if challenger == defender:
-            print("\nERROR: You cannot challenge yourself.")
+            print("\n\nERROR: You cannot challenge yourself.")
             continue
 
         # Check rating eligibility
@@ -130,7 +185,7 @@ def challenge():
             if result in ["win", "w", "loss", "l", "draw", "d"]:
                 break
 
-            print("ERROR: Invalid game result. Please try again.")
+            print("\nERROR: Invalid game result. Please try again.")
 
         # Execute decorated function
         final_result = game_result(challenger, defender, result)
@@ -203,10 +258,13 @@ print("Welcome to Chess Leaderboard")
 print("-" * 40)
 
 while True:
-
+    print("\n---------- Main Menu ----------")
     print("\n1. View Leader Board")
-    print("2. Enter Challenge Mode")
-    print("3. View Game History")
+    print("2. Add a Player")
+    print("3. Edit Player Details")
+    print("4. Enter Challenge Mode")
+    print("5. View Game History")
+    print("6. Remove a Player")
     print("0. Exit the Application")
 
     choice = input("\nPlease enter your choice: ").strip()
@@ -219,10 +277,64 @@ while True:
         leaderBoard(players)
 
     elif choice == "2":
-        challenge()
+      print("-"*20)
+      print("Add a Player:")
+      print("-"*20)
+      name = input("Enter the name of the player: ").strip()
+      rating = int(input("Enter the player rating: "))
+      add_players(name, rating)
 
     elif choice == "3":
+        name = input("\nEnter the name of the players whose details you want to edit: ").strip()
+        opt = input("What details do you want to change in a player? (name/rating/both): ")
+
+        if opt == "name":
+            new_name = input("Enter the new name of the player: ").strip().title()
+            if new_name in players:
+                print(f"ERROR: Player with name {new_name} already exits")
+                continue
+            edit_players(name, new_name=new_name, new_rating=None)
+            print("\nNOTE: Player name edited successfully.")
+
+        elif opt == "rating":
+            new_rating = int(input("Enter the new rating of the player (> 250): "))
+            if new_rating <= 250:
+                print("ERROR: Rating must be greater than 250.")
+
+            else:
+                edit_players(name, new_name=None, new_rating=new_rating)
+                print("\nNOTE: Player rating edited successfully.")
+
+        elif opt == "both":
+            new_name = input("Enter the new name of the player: ").strip().title()
+            if new_name in players:
+                print(f"ERROR: Player with name {new_name} already exits")
+                continue
+            new_rating = int(input("Enter the new rating of the player (> 250): "))
+            if new_rating <= 250:
+                print("ERROR: Rating must be greater than 250.")
+
+            edit_players(name, new_name=new_name, new_rating=new_rating)
+            print("\nNOTE: Player name and rating edited successfully.")
+            
+        else:
+            print("\nERROR: Invalid Option.")
+            continue
+
+  
+    elif choice == "4":
+        challenge()
+
+    elif choice == "5":
         view_game_logs()
+
+    elif choice == "6":
+        print("-"*20)
+        print("Remove a Player: ")
+        print("-"*20)
+        name = input("Enter the name of the player you want to remove: ").strip()
+        remove_players(name)      
 
     else:
         print("Invalid Choice. Please Try Again.")
+
