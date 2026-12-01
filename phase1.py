@@ -39,8 +39,8 @@ def add_players(name, rating):
   if clean_name in players:
     print(f"\nERROR: Player {clean_name} already exists.")
     return
-  elif rating <= 450:
-    print("\nERROR: Player Rating must be greater 450")
+  elif rating <= 250:
+    print("\nERROR: Player Rating must be greater 250")
     return
   
   players[clean_name] = rating
@@ -67,8 +67,8 @@ def edit_players(name, new_name, new_rating):
         return False
 
     if new_rating is not None:
-        if not isinstance(new_rating,int) or isinstance(new_rating, bool) or new_rating <= 450:
-            print("\nERROR: Rating must be of integer greater than 450")
+        if not isinstance(new_rating,int) or isinstance(new_rating, bool) or new_rating <= 250:
+            print("\nERROR: Rating must be of integer greater than 250")
             return False
         players[name] = new_rating
 
@@ -169,7 +169,7 @@ def challenge():
         # Check rating eligibility
         if players[defender] <= players[challenger]:
             print("\nNOTE: CHALLENGE DENIED.")
-            print("Please challenge a player whose rating is greater than yours.")
+            print("NOTE: Please challenge a player whose rating is greater than yours.")
             continue
 
         print("\nNOTE: CHALLENGE ACCEPTED.")
@@ -191,13 +191,13 @@ def challenge():
         final_result = game_result(challenger, defender, result)
 
         if final_result == "win":
-            print("\nThe Challenger has won the game.")
+            print("\nNOTE: The Challenger has won the game.")
 
         elif final_result == "loss":
-            print("\nThe Defender has won the game.")
+            print("\nNOTE: The Defender has won the game.")
 
         else:
-            print("\nGame has resulted in a draw. No changes in player ratings.")
+            print("\nNOTE: Game has resulted in a draw. No changes in player ratings.")
 
         print(f"\nChallenger Rating After Game: {players[challenger]}")
         print(f"Defender Rating After Game: {players[defender]}")
@@ -209,7 +209,7 @@ def challenge():
 def leaderBoard(players):
 
     if not players:
-        print("No Players to display.")
+        print("NOTE: No Players to display.")
         return
 
     print("\n" + "-" * 45)
@@ -270,7 +270,7 @@ while True:
     choice = input("\nPlease enter your choice: ").strip()
 
     if choice == "0":
-        print("Exiting the program...")
+        print("NOTE: Exiting the program...")
         break
 
     elif choice == "1":
@@ -297,9 +297,9 @@ while True:
             print("\nNOTE: Player name edited successfully.")
 
         elif opt == "rating":
-            new_rating = int(input("Enter the new rating of the player (> 450): "))
-            if new_rating <= 450:
-                print("ERROR: Rating must be greater than 450.")
+            new_rating = int(input("Enter the new rating of the player (> 250): "))
+            if new_rating <= 250:
+                print("ERROR: Rating must be greater than 250.")
 
             else:
                 edit_players(name, new_name=None, new_rating=new_rating)
@@ -310,9 +310,9 @@ while True:
             if new_name in players:
                 print(f"ERROR: Player with name {new_name} already exits")
                 continue
-            new_rating = int(input("Enter the new rating of the player (> 450): "))
-            if new_rating <= 450:
-                print("ERROR: Rating must be greater than 450.")
+            new_rating = int(input("Enter the new rating of the player (> 250): "))
+            if new_rating <= 250:
+                print("ERROR: Rating must be greater than 250.")
 
             edit_players(name, new_name=new_name, new_rating=new_rating)
             print("\nNOTE: Player name and rating edited successfully.")
