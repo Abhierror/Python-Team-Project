@@ -169,7 +169,7 @@ def challenge():
         # Check rating eligibility
         if players[defender] <= players[challenger]:
             print("\nNOTE: CHALLENGE DENIED.")
-            print("Please challenge a player whose rating is greater than yours.")
+            print("NOTE: Please challenge a player whose rating is greater than yours.")
             continue
 
         print("\nNOTE: CHALLENGE ACCEPTED.")
@@ -191,13 +191,13 @@ def challenge():
         final_result = game_result(challenger, defender, result)
 
         if final_result == "win":
-            print("\nThe Challenger has won the game.")
+            print("\nNOTE: The Challenger has won the game.")
 
         elif final_result == "loss":
-            print("\nThe Defender has won the game.")
+            print("\nNOTE: The Defender has won the game.")
 
         else:
-            print("\nGame has resulted in a draw. No changes in player ratings.")
+            print("\nNOTE: Game has resulted in a draw. No changes in player ratings.")
 
         print(f"\nChallenger Rating After Game: {players[challenger]}")
         print(f"Defender Rating After Game: {players[defender]}")
@@ -209,7 +209,7 @@ def challenge():
 def leaderBoard(players):
 
     if not players:
-        print("No Players to display.")
+        print("NOTE: No Players to display.")
         return
 
     print("\n" + "-" * 45)
@@ -270,7 +270,7 @@ while True:
     choice = input("\nPlease enter your choice: ").strip()
 
     if choice == "0":
-        print("Exiting the program...")
+        print("NOTE: Exiting the program...")
         break
 
     elif choice == "1":
