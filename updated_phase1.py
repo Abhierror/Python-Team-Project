@@ -1,4 +1,3 @@
-from functools import wraps
 
 # Players Dummy Data
 players = {
@@ -83,7 +82,6 @@ def edit_players(name, new_name, new_rating):
   
 # Rating Decorator
 def rating(func):
-    @wraps(func)
     def wrapper(challenger, defender, result):
 
         # Store ratings before the game
